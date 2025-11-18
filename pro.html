@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifica Disequazioni Lineari - Soluzioni</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 15px 40px;
+            background: white;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1e3c72;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .tab-button.active {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .exercise {
+            background: #f8f9fa;
+            border-left: 5px solid #ff6b6b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .exercise-number {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .points {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .exercise-text {
+            font-size: 1.1em;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .toggle-solution {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .toggle-solution:hover {
+            background: #45b7aa;
+            transform: scale(1.05);
+        }
+        
+        .solution {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .solution.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 2000px; }
+        }
+        
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #4caf50;
+        }
+        
+        .step-number {
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .final-answer {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-title {
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .error-title {
+            color: #721c24;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .tip-title {
+            color: #0c5460;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .math {
+            font-family: 'Courier New', monospace;
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table td, table th {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        table th {
+            background: #4ecdc4;
+            color: white;
+        }
+        
+        .fraction {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+        }
+        
+        .fraction > span {
+            display: block;
+        }
+        
+        .fraction .numerator {
+            border-bottom: 1px solid black;
+            padding-bottom: 2px;
+        }
+        
+        .fraction .denominator {
+            padding-top: 2px;
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Verifica Disequazioni Lineari 📐</h1>
+            <p class="subtitle">Soluzioni complete con spiegazioni e consigli</p>
+            <p class="subtitle">⏱️ Tempo: 60 minuti per prova</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'provaA')">📝 PROVA A</button>
+            <button class="tab-button" onclick="openTab(event, 'provaB')">📝 PROVA B</button>
+        </div>
+        
+        <!-- PROVA A -->
+        <div id="provaA" class="tab-content active">
+            <h2 style="color: #1e3c72; border-bottom: 3px solid #ff6b6b; padding-bottom: 10px; margin-bottom: 30px;">PROVA A</h2>
+            
+            <!-- Esercizio 1 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 1</span>
+                    <span class="points">Punti: /10</span>
+                </div>
+                <div class="exercise-text">
+                    <strong>TEST:</strong> Solo una delle seguenti disequazioni <em>non</em> è impossibile. Quale?<br><br>
+                    <strong>A)</strong> $2x \leq -(1-2x)$<br>
+                    <strong>B)</strong> $\frac{1}{3}(x+6)-1 < \frac{1+2x}{6}$<br>
+                    <strong>C)</strong> $7x+6 \leq 4(1+2x)-x$<br>
+                    <strong>D)</strong> $-3x+1 < -2(2x-1)+x$
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol1a')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol1a" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <p><strong>Verifichiamo ogni disequazione:</strong></p>
+                    
+                    <div class="step">
+                        <span class="step-number">Opzione A:</span> $2x \leq -(1-2x)$<br>
+                        $2x \leq -1 + 2x$<br>
+                        $2x - 2x \leq -1$<br>
+                        $0 \leq -1$ → <strong>FALSO sempre!</strong> È impossibile ❌
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Opzione B:</span> $\frac{1}{3}(x+6)-1 < \frac{1+2x}{6}$<br>
+                        Moltiplichiamo tutto per 6 (mcm): $2(x+6)-6 < 1+2x$<br>
+                        $2x + 12 - 6 < 1 + 2x$<br>
+                        $2x + 6 < 1 + 2x$<br>
+                        $2x - 2x < 1 - 6$<br>
+                        $0 < -5$ → <strong>FALSO sempre!</strong> È impossibile ❌
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Opzione C:</span> $7x+6 \leq 4(1+2x)-x$<br>
+                        $7x + 6 \leq 4 + 8x - x$<br>
+                        $7x + 6 \leq 4 + 7x$<br>
+                        $7x - 7x \leq 4 - 6$<br>
+                        $0 \leq -2$ → <strong>FALSO sempre!</strong> È impossibile ❌
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Opzione D:</span> $-3x+1 < -2(2x-1)+x$<br>
+                        $-3x + 1 < -4x + 2 + x$<br>
+                        $-3x + 1 < -3x + 2$<br>
+                        $-3x + 3x < 2 - 1$<br>
+                        $0 < 1$ → <strong>VERO sempre!</strong> È un'identità ✓
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Risposta corretta: <strong>D</strong>
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ ERRORI COMUNI DA EVITARE:</div>
+                        <ul>
+                            <li>Non confondere "impossibile" con "sempre vera" (identità)</li>
+                            <li>Quando si ottiene $0 < numero negativo$ → impossibile</li>
+                            <li>Quando si ottiene $0 < numero positivo$ → sempre vera</li>
+                            <li>Attenzione ai segni quando si svolgono i prodotti!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 CONSIGLIO:</div>
+                        Una disequazione è <strong>impossibile</strong> quando, dopo aver semplificato, ottieni una disuguaglianza falsa (es: $0 < -3$).<br>
+                        Una disequazione è <strong>un'identità</strong> quando ottieni una disuguaglianza sempre vera (es: $0 < 5$).
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 2 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 2</span>
+                    <span class="points">Punti: /25</span>
+                </div>
+                <div class="exercise-text">
+                    Risolvi le seguenti disequazioni:<br><br>
+                    <strong>a)</strong> $\frac{4}{3}(-x+2) - \frac{x+4}{6} > \frac{x}{2}+2$<br><br>
+                    <strong>b)</strong> $-\frac{3x}{2x+8} > \frac{10-4x}{x+4} + \frac{1}{2}$
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol2a')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol2a" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Esercizio 2a</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Troviamo il mcm dei denominatori: $\text{mcm}(3, 6, 2) = 6$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Moltiplichiamo tutta la disequazione per 6:<br>
+                        $6 \cdot \frac{4}{3}(-x+2) - 6 \cdot \frac{x+4}{6} > 6 \cdot \frac{x}{2} + 6 \cdot 2$<br>
+                        $8(-x+2) - (x+4) > 3x + 12$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Svolgiamo i prodotti:<br>
+                        $-8x + 16 - x - 4 > 3x + 12$<br>
+                        $-9x + 12 > 3x + 12$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> Portiamo le $x$ a sinistra e i numeri a destra:<br>
+                        $-9x - 3x > 12 - 12$<br>
+                        $-12x > 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> Dividiamo per $-12$ (ATTENZIONE: il verso cambia!):<br>
+                        $x < 0$
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Soluzione 2a: $x < 0$ oppure $(-\infty, 0)$
+                    </div>
+                    
+                    <div class="error">
+                        <div class="error-title">❌ ERRORE MOLTO COMUNE:</div>
+                        Quando si divide o moltiplica per un numero negativo, si deve <strong>INVERTIRE il verso della disequazione!</strong><br>
+                        Da $-12x > 0$ dividendo per $-12$ si ottiene $x < 0$ (non $x > 0$!)
+                    </div>
+                    
+                    <h3 style="color: #4caf50; margin: 30px 0 15px 0;">Soluzione Esercizio 2b</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Semplifichiamo $2x+8 = 2(x+4)$:<br>
+                        $-\frac{3x}{2(x+4)} > \frac{10-4x}{x+4} + \frac{1}{2}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> mcm dei denominatori: $2(x+4)$<br>
+                        Moltiplichiamo per $2(x+4)$. <strong>ATTENZIONE:</strong> dobbiamo distinguere i casi in cui $x+4 > 0$ o $x+4 < 0$
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ STUDIO DEL SEGNO:</div>
+                        Quando moltiplichiamo per un'espressione contenente $x$, dobbiamo studiare quando è positiva o negativa!
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Caso 1:</span> Se $x + 4 > 0$ cioè $x > -4$:<br>
+                        Moltiplichiamo per $2(x+4)$ (positivo, il verso non cambia):<br>
+                        $-3x > 2(10-4x) + (x+4)$<br>
+                        $-3x > 20 - 8x + x + 4$<br>
+                        $-3x > 24 - 7x$<br>
+                        $-3x + 7x > 24$<br>
+                        $4x > 24$<br>
+                        $x > 6$<br>
+                        Intersecando con la condizione $x > -4$, otteniamo: $x > 6$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Caso 2:</span> Se $x + 4 < 0$ cioè $x < -4$:<br>
+                        Moltiplichiamo per $2(x+4)$ (negativo, il verso CAMBIA!):<br>
+                        $-3x < 20 - 8x + x + 4$<br>
+                        $-3x < 24 - 7x$<br>
+                        $4x < 24$<br>
+                        $x < 6$<br>
+                        Intersecando con la condizione $x < -4$, otteniamo: $x < -4$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Nota:</span> $x = -4$ non è accettabile perché annulla il denominatore
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Soluzione 2b: $x < -4$ oppure $x > 6$<br>
+                        In notazione per intervalli: $(-\infty, -4) \cup (6, +\infty)$
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 CONSIGLIO FONDAMENTALE:</div>
+                        Nelle disequazioni fratte:<br>
+                        1. Identifica i valori che annullano i denominatori (Condizioni di Esistenza)<br>
+                        2. Porta tutto a sinistra e fai il mcm<br>
+                        3. Studia il segno del numeratore e del denominatore separatamente<br>
+                        4. Usa la regola dei segni per trovare la soluzione
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 3 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 3</span>
+                    <span class="points">Punti: /15</span>
+                </div>
+                <div class="exercise-text">
+                    Risolvi la disequazione:<br><br>
+                    $$\frac{x^2-4}{x^3+10x^2+25x} \leq 0$$
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol3a')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol3a" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Scomponiamo numeratore e denominatore:<br>
+                        <strong>Numeratore:</strong> $x^2 - 4 = (x-2)(x+2)$ (differenza di quadrati)<br>
+                        <strong>Denominatore:</strong> $x^3 + 10x^2 + 25x = x(x^2 + 10x + 25) = x(x+5)^2$ (raccoglimento + quadrato di binomio)
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Riscriviamo la disequazione:<br>
+                        $$\frac{(x-2)(x+2)}{x(x+5)^2} \leq 0$$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Condizioni di Esistenza (C.E.):<br>
+                        Il denominatore deve essere diverso da zero:<br>
+                        $x(x+5)^2 \neq 0 \Rightarrow x \neq 0 \text{ e } x \neq -5$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> Studiamo il segno di ogni fattore:
+                        <table>
+                            <tr>
+                                <th>Fattore</th>
+                                <th>Segno positivo quando</th>
+                                <th>Zero quando</th>
+                            </tr>
+                            <tr>
+                                <td>$(x-2)$</td>
+                                <td>$x > 2$</td>
+                                <td>$x = 2$</td>
+                            </tr>
+                            <tr>
+                                <td>$(x+2)$</td>
+                                <td>$x > -2$</td>
+                                <td>$x = -2$</td>
+                            </tr>
+                            <tr>
+                                <td>$x$</td>
+                                <td>$x > 0$</td>
+                                <td>$x = 0$ (escluso)</td>
+                            </tr>
+                            <tr>
+                                <td>$(x+5)^2$</td>
+                                <td>sempre $> 0$</td>
+                                <td>$x = -5$ (escluso)</td>                            
+			    </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> Tabella dei segni completa:
+                        <table style="margin-top: 15px;">
+                            <tr>
+                                <th>Intervallo</th>
+                                <th>$x-2$</th>
+                                <th>$x+2$</th>
+                                <th>$x$</th>
+                                <th>$(x+5)^2$</th>
+                                <th>Frazione</th>
+                            </tr>
+                            <tr>
+                                <td>$x < -5$</td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                            <tr>
+                                <td>$-5 < x < -2$</td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                            <tr>
+                                <td>$x = -2$</td>
+                                <td>−</td>
+                                <td><strong>0</strong></td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td style="background: #ffffcc;"><strong>0</strong></td>
+                            </tr>
+                            <tr>
+                                <td>$-2 < x < 0$</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td style="background: #ccffcc;">+</td>
+                            </tr>
+                            <tr>
+                                <td>$0 < x < 2$</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                            <tr>
+                                <td>$x = 2$</td>
+                                <td><strong>0</strong></td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td style="background: #ffffcc;"><strong>0</strong></td>
+                            </tr>
+                            <tr>
+                                <td>$x > 2$</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td style="background: #ccffcc;">+</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 6:</span> Cerchiamo dove la frazione è $\leq 0$ (negativa o zero):<br>
+                        La frazione è negativa negli intervalli colorati in rosso, e zero per $x = -2$ e $x = 2$
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Soluzione: $x \in (-\infty, -5) \cup (-5, -2] \cup (0, 2]$<br>
+                        oppure: $x < -5$ o $-5 < x \leq -2$ o $0 < x \leq 2$
+                    </div>
+                    
+                    <div class="error">
+                        <div class="error-title">❌ ERRORI COMUNI:</div>
+                        <ul>
+                            <li><strong>Dimenticare le C.E.:</strong> $x = 0$ e $x = -5$ vanno ESCLUSI anche se la frazione risulta negativa!</li>
+                            <li><strong>Includere gli zeri del denominatore:</strong> I valori che annullano il denominatore NON fanno mai parte della soluzione</li>
+                            <li><strong>Dimenticare gli zeri del numeratore:</strong> $x = -2$ e $x = 2$ rendono la frazione uguale a zero, quindi vanno inclusi (≤)</li>
+                            <li><strong>$(x+5)^2$ è sempre positivo:</strong> Non cambia mai segno! Solo si annulla in $x = -5$</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 METODO CONSIGLIATO:</div>
+                        <ol>
+                            <li>Scomponi completamente numeratore e denominatore</li>
+                            <li>Trova le C.E. (denominatore ≠ 0)</li>
+                            <li>Trova gli zeri del numeratore e denominatore</li>
+                            <li>Costruisci la tabella dei segni</li>
+                            <li>Scegli gli intervalli secondo il segno richiesto</li>
+                            <li>Includi gli zeri del numeratore se la disequazione è ≤ o ≥</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 4 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 4</span>
+                    <span class="points">Punti: /10</span>
+                </div>
+                <div class="exercise-text">
+                    Risolvi il sistema:
+                    $$\begin{cases} \frac{x}{x-2} \geq 1 \\ 2 - \frac{1}{3}x < x+1 \end{cases}$$
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol4a')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol4a" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <h4>Prima disequazione: $\frac{x}{x-2} \geq 1$</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Portiamo tutto a sinistra:<br>
+                        $\frac{x}{x-2} - 1 \geq 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Facciamo il denominatore comune:<br>
+                        $\frac{x - (x-2)}{x-2} \geq 0$<br>
+                        $\frac{x - x + 2}{x-2} \geq 0$<br>
+                        $\frac{2}{x-2} \geq 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Il numeratore è sempre positivo (2 > 0), quindi la frazione è positiva quando il denominatore è positivo:<br>
+                        $x - 2 > 0$<br>
+                        $x > 2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Nota:</span> C.E.: $x \neq 2$
+                    </div>
+                    
+                    <div class="final-answer">
+                        Soluzione prima disequazione: $x > 2$
+                    </div>
+                    
+                    <h4 style="margin-top: 30px;">Seconda disequazione: $2 - \frac{1}{3}x < x+1$</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Moltiplichiamo per 3 (per eliminare la frazione):<br>
+                        $6 - x < 3x + 3$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Portiamo le $x$ a sinistra e i numeri a destra:<br>
+                        $-x - 3x < 3 - 6$<br>
+                        $-4x < -3$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Dividiamo per $-4$ (INVERTIAMO IL VERSO!):<br>
+                        $x > \frac{-3}{-4}$<br>
+                        $x > \frac{3}{4}$
+                    </div>
+                    
+                    <div class="final-answer">
+                        Soluzione seconda disequazione: $x > \frac{3}{4}$
+                    </div>
+                    
+                    <h4 style="margin-top: 30px;">Soluzione del Sistema</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Intersezione:</span> Dobbiamo trovare i valori di $x$ che soddisfano ENTRAMBE le disequazioni:<br>
+                        <ul>
+                            <li>Prima: $x > 2$</li>
+                            <li>Seconda: $x > \frac{3}{4}$</li>
+                        </ul>
+                        L'intersezione è $x > 2$ (perché è la condizione più restrittiva)
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Soluzione del sistema: $x > 2$ oppure $(2, +\infty)$
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 CONSIGLIO:</div>
+                        In un sistema di disequazioni con l'operatore logico "E" (implícito), la soluzione è l'<strong>INTERSEZIONE</strong> delle soluzioni.<br>
+                        Rappresenta graficamente le soluzioni su una retta numerata per visualizzare meglio l'intersezione!
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ ATTENZIONE:</div>
+                        Quando hai $\frac{costante}{espressione} > 0$, il segno dipende solo dall'espressione al denominatore!<br>
+                        Se la costante è positiva, cerchi dove il denominatore è positivo.<br>
+                        Se la costante è negativa, cerchi dove il denominatore è negativo.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 5 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 5</span>
+                    <span class="points">Punti: /15</span>
+                </div>
+                <div class="exercise-text">
+                    Risolvi la disequazione nell'incognita $x$ al variare di $a$ in $\mathbb{R}$:<br><br>
+                    $$a(x-2) \leq 3(x-2)$$
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol5a')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol5a" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Sviluppiamo i prodotti:<br>
+                        $ax - 2a \leq 3x - 6$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Portiamo tutto a sinistra:<br>
+                        $ax - 2a - 3x + 6 \leq 0$<br>
+                        $ax - 3x - 2a + 6 \leq 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Raccogliamo $x$ e le costanti:<br>
+                        $x(a-3) - 2(a-3) \leq 0$<br>
+                        $(a-3)(x-2) \leq 0$
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ PUNTO CRUCIALE:</div>
+                        Il segno di $(a-3)$ dipende dal valore di $a$! Dobbiamo considerare diversi casi.
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Caso 1:</span> Se $a - 3 > 0$, cioè $a > 3$:<br>
+                        Il coefficiente di $(x-2)$ è positivo, quindi:<br>
+                        $(x-2) \leq 0$<br>
+                        $x \leq 2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Caso 2:</span> Se $a - 3 < 0$, cioè $a < 3$:<br>
+                        Il coefficiente di $(x-2)$ è negativo, quindi dividendo dobbiamo invertire il verso:<br>
+                        $(x-2) \geq 0$<br>
+                        $x \geq 2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Caso 3:</span> Se $a - 3 = 0$, cioè $a = 3$:<br>
+                        $(3-3)(x-2) \leq 0$<br>
+                        $0 \leq 0$ → <strong>Sempre vero!</strong><br>
+                        Soluzione: $\forall x \in \mathbb{R}$ (tutti i valori di $x$)
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ <strong>Soluzione parametrica:</strong><br><br>
+                        • Se $a > 3$: $x \leq 2$ oppure $(-\infty, 2]$<br>
+                        • Se $a = 3$: $\forall x \in \mathbb{R}$<br>
+                        • Se $a < 3$: $x \geq 2$ oppure $[2, +\infty)$
+                    </div>
+                    
+                    <div class="error">
+                        <div class="error-title">❌ ERRORI FREQUENTISSIMI:</div>
+                        <ul>
+                            <li><strong>Non discutere il parametro:</strong> Quando hai un coefficiente con il parametro, DEVI discutere i casi!</li>
+                            <li><strong>Dimenticare il caso del coefficiente nullo:</strong> Quando $a = 3$, l'equazione diventa $0 \leq 0$</li>
+                            <li><strong>Non invertire il verso:</strong> Quando il coefficiente è negativo, devi invertire il segno!</li>
+                                                        <li><strong>Rispondere con un solo valore:</strong> La soluzione cambia al variare di $a$, non c'è una sola risposta!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 METODO PER DISEQUAZIONI PARAMETRICHE:</div>
+                        <ol>
+                            <li>Riduci la disequazione nella forma $A(a) \cdot x \leq B(a)$</li>
+                            <li>Identifica il coefficiente di $x$ che contiene il parametro</li>
+                            <li>Studia quando questo coefficiente è positivo, negativo o nullo</li>
+                            <li>Per ogni caso, risolvi la disequazione ricordando di invertire il verso se dividi per un numero negativo</li>
+                            <li>Scrivi la soluzione in funzione del parametro</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 6 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 6</span>
+                    <span class="points">Punti: /25</span>
+                </div>
+                <div class="exercise-text">
+                    Un rettangolo ha un lato che è il 60% dell'altro. Quali valori può assumere la lunghezza del lato maggiore del rettangolo affinché il suo perimetro risulti maggiore di quello di un esagono regolare di lato 8 cm?
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol6a')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol6a" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> <strong>Comprendiamo il problema</strong><br>
+                        Chiamiamo $x$ il lato maggiore del rettangolo (in cm).<br>
+                        Il lato minore è il 60% del maggiore, cioè: $0.6x$ oppure $\frac{3x}{5}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> <strong>Perimetro del rettangolo</strong><br>
+                        $P_{rett} = 2 \cdot \text{base} + 2 \cdot \text{altezza}$<br>
+                        $P_{rett} = 2x + 2 \cdot \frac{3x}{5} = 2x + \frac{6x}{5}$<br>
+                        $P_{rett} = \frac{10x + 6x}{5} = \frac{16x}{5}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> <strong>Perimetro dell'esagono regolare</strong><br>
+                        Un esagono regolare ha 6 lati uguali di lunghezza 8 cm:<br>
+                        $P_{esag} = 6 \cdot 8 = 48$ cm
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> <strong>Impostiamo la disequazione</strong><br>
+                        Il perimetro del rettangolo deve essere maggiore di quello dell'esagono:<br>
+                        $\frac{16x}{5} > 48$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> <strong>Risolviamo</strong><br>
+                        $\frac{16x}{5} > 48$<br>
+                        Moltiplichiamo entrambi i membri per 5:<br>
+                        $16x > 240$<br>
+                        Dividiamo per 16:<br>
+                        $x > \frac{240}{16} = 15$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 6:</span> <strong>Condizioni di accettabilità</strong><br>
+                        Essendo $x$ una lunghezza, deve essere $x > 0$ (già verificato dalla soluzione)
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Il lato maggiore del rettangolo deve essere maggiore di <strong>15 cm</strong><br>
+                        Soluzione: $x > 15$ cm
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 VERIFICA:</div>
+                        Controlliamo con $x = 20$ cm:<br>
+                        • Lato maggiore: 20 cm<br>
+                        • Lato minore: $0.6 \times 20 = 12$ cm<br>
+                        • Perimetro rettangolo: $2(20 + 12) = 64$ cm<br>
+                        • Perimetro esagono: 48 cm<br>
+                        • $64 > 48$ ✓ Verificato!
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ ERRORI NEI PROBLEMI:</div>
+                        <ul>
+                            <li><strong>Confondere percentuali:</strong> "60% dell'altro" significa moltiplicare per 0.6, non dividere!</li>
+                            <li><strong>Dimenticare le unità di misura:</strong> Mantieni sempre le stesse unità (qui: cm)</li>
+                            <li><strong>Non verificare la soluzione:</strong> Controlla sempre con un valore numerico!</li>
+                            <li><strong>Scambiare lato maggiore e minore:</strong> Se un lato è il 60% dell'altro, è il minore!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="error">
+                        <div class="error-title">❌ ERRORE CONCETTUALE COMUNE:</div>
+                        Alcuni studenti pensano che "il lato è il 60% dell'altro" significhi che un lato sia $x$ e l'altro $x + 0.6x = 1.6x$.<br>
+                        <strong>SBAGLIATO!</strong> Il 60% di $x$ è $0.6x$, non $x + 0.6x$!
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin-top: 30px; border-left: 5px solid #2196f3;">
+                <h3 style="color: #1565c0; margin-bottom: 15px;">📊 Punteggio Totale PROVA A: /100</h3>
+                <ul style="margin-left: 20px; line-height: 2;">
+                    <li>Esercizio 1: /10 punti</li>
+                    <li>Esercizio 2: /25 punti</li>
+                    <li>Esercizio 3: /15 punti</li>
+                    <li>Esercizio 4: /10 punti</li>
+                    <li>Esercizio 5: /15 punti</li>
+                    <li>Esercizio 6: /25 punti</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- PROVA B -->
+        <div id="provaB" class="tab-content">
+            <h2 style="color: #1e3c72; border-bottom: 3px solid #ff6b6b; padding-bottom: 10px; margin-bottom: 30px;">PROVA B</h2>
+            
+            <!-- Esercizio 1 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 1</span>
+                    <span class="points">Punti: /20</span>
+                </div>
+                <div class="exercise-text">
+                    Risolvi le seguenti disequazioni:<br><br>
+                    <strong>a)</strong> $\frac{6x-1}{4} - \left(x + \frac{1}{2}\right)^2 \leq \frac{(2x+1)(1-2x)}{8} - \frac{1}{2}x^2$<br><br>
+                    <strong>b)</strong> $\frac{x^2+5x+6}{x^2-4} + 1 < \frac{2x-1}{x-2}$
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol1b')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol1b" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Esercizio 1a</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Sviluppiamo il quadrato $(x + \frac{1}{2})^2$:<br>
+                        $\left(x + \frac{1}{2}\right)^2 = x^2 + 2 \cdot x \cdot \frac{1}{2} + \frac{1}{4} = x^2 + x + \frac{1}{4}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Sviluppiamo il prodotto $(2x+1)(1-2x)$:<br>
+                        $(2x+1)(1-2x) = 2x - 4x^2 + 1 - 2x = 1 - 4x^2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Riscriviamo la disequazione:<br>
+                        $\frac{6x-1}{4} - \left(x^2 + x + \frac{1}{4}\right) \leq \frac{1-4x^2}{8} - \frac{x^2}{2}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> Moltiplichiamo tutto per 8 (mcm):<br>
+                        $2(6x-1) - 8\left(x^2 + x + \frac{1}{4}\right) \leq (1-4x^2) - 4x^2$<br>
+                        $12x - 2 - 8x^2 - 8x - 2 \leq 1 - 4x^2 - 4x^2$<br>
+                        $-8x^2 + 4x - 4 \leq -8x^2 + 1$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> Semplifichiamo:<br>
+                        $-8x^2 + 4x - 4 - (-8x^2) \leq 1$<br>
+                        $4x - 4 \leq 1$<br>
+                        $4x \leq 5$<br>
+                        $x \leq \frac{5}{4}$
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Soluzione 1a: $x \leq \frac{5}{4}$ oppure $\left(-\infty, \frac{5}{4}\right]$
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ ATTENZIONE AL QUADRATO DEL BINOMIO:</div>
+                        $(a+b)^2 = a^2 + 2ab + b^2$ NON è uguale a $a^2 + b^2$!<br>
+                        Molti studenti dimenticano il termine centrale $2ab$!
+                    </div>
+                    
+                    <h3 style="color: #4caf50; margin: 30px 0 15px 0;">Soluzione Esercizio 1b</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Scomponiamo i polinomi:<br>
+                        $x^2 + 5x + 6 = (x+2)(x+3)$ (somma-prodotto)<br>
+                        $x^2 - 4 = (x-2)(x+2)$ (differenza di quadrati)
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Condizioni di Esistenza:<br>
+                        $(x-2)(x+2) \neq 0 \Rightarrow x \neq 2 \text{ e } x \neq -2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Riscriviamo:<br>
+                        $\frac{(x+2)(x+3)}{(x-2)(x+2)} + 1 < \frac{2x-1}{x-2}$<br>
+                        Semplifichiamo $(x+2)$ (con $x \neq -2$):<br>
+                        $\frac{x+3}{x-2} + 1 < \frac{2x-1}{x-2}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> Portiamo tutto a sinistra con denominatore comune $(x-2)$:<br>
+                        $\frac{x+3}{x-2} + \frac{x-2}{x-2} - \frac{2x-1}{x-2} < 0$<br>
+                        $\frac{x+3 + x - 2 - 2x + 1}{x-2} < 0$<br>
+                        $\frac{2}{x-2} < 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> Il numeratore è positivo (2 > 0), quindi la frazione è negativa quando:<br>
+                        $x - 2 < 0$<br>
+                        $x < 2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 6:</span> Consideriamo le C.E.:<br>
+                        $x < 2$ ma $x \neq -2$
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Soluzione 1b: $x < 2$ con $x \neq -2$<br>
+                        In notazione per intervalli: $(-\infty, -2) \cup (-2, 2)$
+                    </div>
+                    
+                    <div class="error">
+                        <div class="error-title">❌ ERRORE GRAVE:</div>
+                        Quando semplifichi una frazione, i valori che annullano il fattore semplificato rimangono ESCLUSI dalle C.E.!<br>
+                        Anche se semplifichiamo $(x+2)$, dobbiamo ricordare che $x \neq -2$!
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 CONSIGLIO:</div>
+                        Prima di iniziare a risolvere, scrivi sempre le C.E. e tienile a mente fino alla fine!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 2 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 2</span>
+                    <span class="points">Punti: /15</span>
+                </div>
+                <div class="exercise-text">
+                    Risolvi il sistema:
+                    $$\begin{cases} (x+1)(2-x) \geq -(1+x)^2 + 6 \\ 2\left[2x^2 - \frac{1}{4}(x-2)\right] > x(3+4x) \end{cases}$$
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol2b')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol2b" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <h4>Prima disequazione: $(x+1)(2-x) \geq -(1+x)^2 + 6$</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Sviluppiamo il primo membro:<br>
+                        $(x+1)(2-x) = 2x - x^2 + 2 - x = -x^2 + x + 2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Sviluppiamo il secondo membro:<br>
+                        $-(1+x)^2 + 6 = -(1 + 2x + x^2) + 6 = -1 - 2x - x^2 + 6 = -x^2 - 2x + 5$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Riscriviamo la disequazione:<br>
+                        $-x^2 + x + 2 \geq -x^2 - 2x + 5$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> Semplifichiamo:<br>
+                        $-x^2 + x + 2 + x^2 + 2x - 5 \geq 0$<br>
+                        $3x - 3 \geq 0$<br>
+                        $3x \geq 3$<br>
+                        $x \geq 1$
+                    </div>
+                    
+                    <div class="final-answer">
+                        Soluzione prima disequazione: $x \geq 1$
+                    </div>
+                    
+                    <h4 style="margin-top: 30px;">Seconda disequazione: $2\left[2x^2 - \frac{1}{4}(x-2)\right] > x(3+4x)$</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Sviluppiamo la parentesi quadra:<br>
+                        $2\left[2x^2 - \frac{x-2}{4}\right] > 3x + 4x^2$<br>
+                        $4x^2 - \frac{x-2}{2} > 3x + 4x^2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Moltiplichiamo per 2:<br>
+                        $8x^2 - (x-2) > 6x + 8x^2$<br>
+                        $8x^2 - x + 2 > 6x + 8x^2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Semplifichiamo:<br>
+                        $8x^2 - x + 2 - 6x - 8x^2 > 0$<br>
+                        $-7x + 2 > 0$<br>
+                        $-7x > -2$<br>
+                        $x < \frac{2}{7}$ (dividiamo per $-7$ e invertiamo!)
+                    </div>
+                    
+                    <div class="final-answer">
+                        Soluzione seconda disequazione: $x < \frac{2}{7}$
+                    </div>
+                    
+                    <h4 style="margin-top: 30px;">Soluzione del Sistema</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Intersezione:</span><br>
+                        Prima: $x \geq 1$<br>
+                        Seconda: $x < \frac{2}{7}$<br><br>
+                        Notiamo che $\frac{2}{7} \approx 0.286 < 1$<br>
+                        Non esistono valori di $x$ che soddisfano contemporaneamente $x \geq 1$ e $x < \frac{2}{7}$
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Il sistema è <strong>IMPOSSIBILE</strong> (insieme vuoto: $\emptyset$)
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ RAPPRESENTAZIONE GRAFICA:</div>
+                        Su una retta numerata:<br>
+                        <div style="margin: 15px; padding: 15px; background: white; border-radius: 5px;">
+                            <pre>
+    ←──────●═══════════→  x ≥ 1 (da 1 in poi)
+              ↑ 
+             2/7 ≈ 0.286
+    
+    ←════○─────────────→  x < 2/7 (fino a 2/7)
+         ↑
+        2/7
+            </pre>
+                        </div>
+                        Le due soluzioni non si sovrappongono!
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 QUANDO UN SISTEMA È IMPOSSIBILE:</div>
+                        Un sistema di disequazioni è impossibile quando l'intersezione delle soluzioni è vuota.<br>
+                        Questo accade tipicamente quando una richiede $x \geq a$ e l'altra $x < b$ con $b \leq a$.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 3 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 3</span>
+                    <span class="points">Punti: /20</span>
+                </div>
+                <div class="exercise-text">
+                    Data l'equazione $3x(5-a) = 2a$ nell'incognita $x$, stabilisci per quali valori di $a$ la soluzione risulta:<br><br>
+                    <strong>a)</strong> non negativa;<br>
+                    <strong>b)</strong> minore di $-\frac{1}{3}$.
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol3b')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol3b" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> Risolviamo l'equazione rispetto a $x$:<br>
+                        $3x(5-a) = 2a$<br>
+                        $15x - 3ax = 2a$<br>
+                        $x(15 - 3a) = 2a$
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ ATTENZIONE:</div>
+                        Dobbiamo discutere quando $15 - 3a \neq 0$!
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> Se $15 - 3a \neq 0$, cioè $a \neq 5$:<br>
+                        $x = \frac{2a}{15-3a} = \frac{2a}{3(5-a)}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Caso particolare:</span> Se $a = 5$:<br>
+                        $3x(5-5) = 2 \cdot 5$<br>
+                        $0 = 10$ → Impossibile!<br>
+                        Quindi per $a = 5$ l'equazione non ha soluzione.
+                    </div>
+                    
+                    <h4 style="margin-top: 30px; color: #2196f3;">Parte a) Soluzione non negativa: $x \geq 0$</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> Vogliamo $\frac{2a}{3(5-a)} \geq 0$<br>
+                        Studiamo il segno della frazione.
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> Studio del segno:<br>
+                        <strong>Numeratore</strong> $2a \geq 0$ quando $a \geq 0$<br>
+                        <strong>Denominatore</strong> $3(5-a) > 0$ quando $5-a > 0$, cioè $a < 5$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> Tabella dei segni:
+                        <table style="margin-top: 15px;">
+                            <tr>
+                                <th>Intervallo</th>
+                                <th>$2a$</th>
+                                <th>$5-a$</th>
+                                <th>Frazione</th>
+                            </tr>
+                            <tr>
+                                <td>$a < 0$</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                            <tr>
+                                <td>$a = 0$</td>
+                                <td><strong>0</strong></td>
+                                <td>+</td>
+                                <td style="background: #ffffcc;"><strong>0</strong></td>
+                            </tr>
+                            <tr>
+                                <td>$0 < a < 5$</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td style="background: #ccffcc;">+</td>
+                            </tr>
+                            <tr>
+                                <td>$a = 5$</td>
+                                <td colspan="3">Non esiste</td>
+                            </tr>
+                            <tr>
+                                <td>$a > 5$</td>
+                                <td>+</td>
+                                <td>−</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Parte a): La soluzione è non negativa quando $0 \leq a < 5$<br>
+                        In notazione per intervalli: $[0, 5)$
+                    </div>
+                    
+                    <h4 style="margin-top: 30px; color: #2196f3;">Parte b) Soluzione minore di $-\frac{1}{3}$: $x < -\frac{1}{3}$</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 6:</span> Vogliamo $\frac{2a}{3(5-a)} < -\frac{1}{3}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 7:</span> Portiamo tutto a sinistra:<br>
+                        $\frac{2a}{3(5-a)} + \frac{1}{3} < 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 8:</span> Facciamo il denominatore comune:<br>
+                        $\frac{2a + (5-a)}{3(5-a)} < 0$<br>
+                        $\frac{2a + 5 - a}{3(5-a)} < 0$<br>
+                        $\frac{a + 5}{3(5-a)} < 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 9:</span> Studio del segno:<br>
+                        <strong>Numeratore</strong> $a + 5 > 0$ quando $a > -5$<br>
+                        <strong>Denominatore</strong> $3(5-a) > 0$ quando $a < 5$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 10:</span> Tabella dei segni:
+                        <table style="margin-top: 15px;">
+                            <tr>
+                                <th>Intervallo</th>
+                                <th>$a+5$</th>
+                                <th>$5-a$</th>
+                                <th>Frazione</th>
+                            </tr>
+                            <tr>
+                                <td>$a < -5$</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                            <tr>
+                                <td>$-5 < a < 5$</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td style="background: #ccffcc;">+</td>
+                            </tr>
+                            <tr>
+                                <td>$a > 5$</td>
+                                <td>+</td>
+                                <td>−</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 11:</span> La frazione è negativa quando:<br>
+                        $a < -5$ oppure $a > 5$
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Parte b): La soluzione è minore di $-\frac{1}{3}$ quando $a < -5$ oppure $a > 5$<br>
+                        In notazione per intervalli: $(-\infty, -5) \cup (5, +\infty)$
+                    </div>
+                    
+                    <div class="error">
+                        <div class="error-title">❌ ERRORI TIPICI:</div>
+                        <ul>
+                            <li><strong>Dimenticare il caso $a = 5$:</strong> Per questo valore l'equazione è impossibile!</li>
+                            <li><strong>Non fare lo studio del segno completo:</strong> Quando hai una frazione con parametri, devi studiare numeratore e denominatore!</li>
+                            <li><strong>Confondere "non negativa" con "positiva":</strong> "Non negativa" significa $\geq 0$, include lo zero!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 STRATEGIA PER PROBLEMI PARAMETRICI:</div>
+                        <ol>
+                            <li>Risolvi l'equazione/disequazione rispetto all'incognita $x$</li>
+                            <li>Esprimi $x$ in funzione del parametro $a$</li>
+                            <li>Identifica i valori "critici" di $a$ (quelli che annullano denominatori)</li>
+                            <li>Imposta la condizione richiesta su $x$</li>
+                            <li>Risolvi la nuova disequazione rispetto ad $a$</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 4 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 4</span>
+                    <span class="points">Punti: /20</span>
+                </div>
+                <div class="exercise-text">
+                    Tommaso ha deciso di noleggiare un camper da quattro posti per fare un viaggio con la sua famiglia. Si informa sui prezzi e scopre che la prima società di autonoleggio chiede una quota fissa di € 230 più € 90 per ogni giorno di noleggio, mentre la seconda società chiede solo € 115 al giorno.<br><br>
+                    A partire da quale giorno è più conveniente noleggiare il camper della prima società?
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol4b')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol4b" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> <strong>Definiamo le variabili</strong><br>
+                        Chiamiamo $x$ il numero di giorni di noleggio.
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> <strong>Costo prima società</strong><br>
+                        Quota fissa + costo giornaliero:<br>
+                        $C_1 = 230 + 90x$ euro
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> <strong>Costo seconda società</strong><br>
+                        Solo costo giornaliero:<br>
+                        $C_2 = 115x$ euro
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> <strong>Impostiamo la disequazione</strong><br>
+                        La prima società è più conveniente quando il suo costo è minore:<br>
+                        $C_1 < C_2$<br>
+                        $230 + 90x < 115x$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> <strong>Risolviamo</strong><br>
+                        $230 + 90x < 115x$<br>
+                        $230 < 115x - 90x$<br>
+                        $230 < 25x$<br>
+                        $\frac{230}{25} < x$<br>
+                        $9.2 < x$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 6:</span> <strong>Interpretazione</strong><br>
+                        Essendo $x$ il numero di giorni (deve essere intero), serve $x \geq 10$<br>
+                        La prima società diventa più conveniente <strong>dal 10° giorno</strong> in poi.
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ La prima società è più conveniente <strong>a partire dal 10° giorno</strong><br>
+                        Soluzione: $x \geq 10$ giorni
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 VERIFICA:</div>
+                        Controlliamo con alcuni valori:<br><br>
+                        <strong>Per 9 giorni:</strong><br>
+                        • Prima società: $230 + 90(9) = 230 + 810 = 1040$ €<br>
+                        • Seconda società: $115(9) = 1035$ €<br>
+                        → La seconda è più conveniente ✓<br><br>
+                        
+                        <strong>Per 10 giorni:</strong><br>
+                        • Prima società: $230 + 90(10) = 230 + 900 = 1130$ €<br>
+                        • Seconda società: $115(10) = 1150$ €<br>
+                        → La prima è più conveniente ✓
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ ERRORI NEI PROBLEMI DI ECONOMIA:</div>
+                        <ul>
+                            <li><strong>Dimenticare la quota fissa:</strong> Va sempre aggiunta nel calcolo del costo totale!</li>
+                            <li><strong>Invertire la disequazione:</strong> "Più conveniente" significa "costa MENO", quindi <</li>
+                            <li><strong>Non arrotondare correttamente:</strong> I giorni devono essere interi! $x > 9.2$ significa $x \geq 10$</li>
+                            <li><strong>Confondere "a partire da" con "solo per":</strong> "A partire da 10 giorni" significa "per 10, 11, 12, ... giorni"</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #e1f5fe; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                        <h4 style="color: #0277bd; margin-bottom: 10px;">📊 Confronto grafico dei costi</h4>
+                        <p>Se tracciassimo i due costi su un grafico:</p>
+                        <ul>
+                            <li>La retta della seconda società ($y = 115x$) parte dall'origine</li>
+                            <li>La retta della prima società ($y = 230 + 90x$) parte da 230 (quota fissa)</li>
+                            <li>La prima ha pendenza minore (90 < 115)</li>
+                            <li>Le rette si incrociano in $x = 9.2$</li>
+                            <li>Dopo l'incrocio, la prima è più bassa (più conveniente)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Esercizio 5 -->
+            <div class="exercise">
+                <div class="exercise-header">
+                    <span class="exercise-number">Esercizio 5</span>
+                    <span class="points">Punti: /25</span>
+                </div>
+                <div class="exercise-text">
+                    Se al quadrato di un numero $k$ si aggiunge il doppio del quadrato della somma di $k$ con 3 e si divide l'espressione ottenuta per il prodotto della somma per la differenza del numero $k$ con 2, per quali valori di $k$ il quoziente ottenuto risulta maggiore o uguale a 3?
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution('sol5b')">👁️ Mostra/Nascondi Soluzione</button>
+                <div id="sol5b" class="solution">
+                    <h3 style="color: #4caf50; margin-bottom: 15px;">Soluzione Completa</h3>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 1:</span> <strong>Traduciamo il testo in linguaggio matematico</strong><br><br>
+                        • "Il quadrato di $k$": $k^2$<br>
+                        • "La somma di $k$ con 3": $(k+3)$<br>
+                        • "Il quadrato della somma di $k$ con 3": $(k+3)^2$<br>
+                        • "Il doppio del quadrato della somma": $2(k+3)^2$<br>
+                        • "Al quadrato di $k$ si aggiunge...": $k^2 + 2(k+3)^2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 2:</span> <strong>Continuiamo la traduzione</strong><br><br>
+                        • "La somma di $k$ con 2": $(k+2)$<br>
+                        • "La differenza di $k$ con 2": $(k-2)$<br>
+                        • "Il prodotto della somma per la differenza": $(k+2)(k-2)$<br>
+                        • "Si divide per...": $\frac{k^2 + 2(k+3)^2}{(k+2)(k-2)}$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 3:</span> <strong>Impostiamo la disequazione</strong><br>
+                        Il quoziente deve essere maggiore o uguale a 3:<br>
+                        $$\frac{k^2 + 2(k+3)^2}{(k+2)(k-2)} \geq 3$$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 4:</span> <strong>Condizioni di Esistenza</strong><br>
+                        $(k+2)(k-2) \neq 0 \Rightarrow k \neq 2 \text{ e } k \neq -2$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 5:</span> <strong>Sviluppiamo il numeratore</strong><br>
+                        $(k+3)^2 = k^2 + 6k + 9$<br>
+                        $2(k+3)^2 = 2k^2 + 12k + 18$<br>
+                        $k^2 + 2(k+3)^2 = k^2 + 2k^2 + 12k + 18 = 3k^2 + 12k + 18$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 6:</span> <strong>Sviluppiamo il denominatore</strong><br>
+                        $(k+2)(k-2) = k^2 - 4$ (differenza di quadrati)
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 7:</span> <strong>Riscriviamo la disequazione</strong><br>
+                        $\frac{3k^2 + 12k + 18}{k^2 - 4} \geq 3$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 8:</span> <strong>Portiamo tutto a sinistra</strong><br>
+                        $\frac{3k^2 + 12k + 18}{k^2 - 4} - 3 \geq 0$<br>
+                        $\frac{3k^2 + 12k + 18 - 3(k^2-4)}{k^2 - 4} \geq 0$<br>
+                        $\frac{3k^2 + 12k + 18 - 3k^2 + 12}{k^2 - 4} \geq 0$<br>
+                        $\frac{12k + 30}{k^2 - 4} \geq 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 9:</span> <strong>Scomponiamo</strong><br>
+                        Numeratore: $12k + 30 = 6(2k + 5)$<br>
+                        Denominatore: $k^2 - 4 = (k-2)(k+2)$<br><br>
+                        $\frac{6(2k + 5)}{(k-2)(k+2)} \geq 0$
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 10:</span> <strong>Studio del segno</strong><br>
+                        Zeri e punti critici:<br>
+                        • Numeratore: $2k + 5 = 0 \Rightarrow k = -\frac{5}{2} = -2.5$<br>
+                        • Denominatore: $k = -2$ (escluso) e $k = 2$ (escluso)
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 11:</span> <strong>Tabella dei segni</strong>
+                        <table style="margin-top: 15px;">
+                            <tr>
+                                <th>Intervallo</th>
+                                <th>$2k+5$</th>
+                                <th>$k-2$</th>
+                                <th>$k+2$</th>
+                                <th>Frazione</th>
+                            </tr>
+                            <tr>
+                                <td>$k < -2.5$</td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                            <tr>
+                                <td>$k = -2.5$</td>
+                                <td><strong>0</strong></td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td style="background: #ffffcc;"><strong>0</strong></td>
+                            </tr>
+                            <tr>
+                                <td>$-2.5 < k < -2$</td>
+                                <td>+</td>
+                                <td>−</td>
+                                <td>−</td>
+                                <td style="background: #ccffcc;">+</td>
+                            </tr>
+                            <tr>
+                                <td>$-2 < k < 2$</td>
+                                <td>+</td>
+                                <td>−</td>
+                                <td>+</td>
+                                <td style="background: #ffcccc;">−</td>
+                            </tr>
+                            <tr>
+                                <td>$k > 2$</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td>+</td>
+                                <td style="background: #ccffcc;">+</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">Passo 12:</span> La frazione è $\geq 0$ negli intervalli positivi e dove si annulla:<br>
+                        $k = -2.5$ (zero del numeratore, incluso)<br>
+                        $-2.5 < k < -2$ (positivo)<br>
+                        $k > 2$ (positivo)
+                    </div>
+                    
+                    <div class="final-answer">
+                        ✅ Soluzione: $k \in \left[-\frac{5}{2}, -2\right) \cup (2, +\infty)$<br>
+                        oppure: $-\frac{5}{2} \leq k < -2$ o $k > 2$
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-title">💡 VERIFICA:</div>
+                        Controlliamo con $k = 3$ (che dovrebbe soddisfare la disequazione):<br><br>
+                        Numeratore: $3(3)^2 + 12(3) + 18 = 27 + 36 + 18 = 81$<br>
+                        Denominatore: $3^2 - 4 = 9 - 4 = 5$<br>
+                        Quoziente: $\frac{81}{5} = 16.2$<br>
+                        $16.2 \geq 3$ ✓ Verificato!
+                    </div>
+                    
+                    <div class="error">
+                        <div class="error-title">❌ ERRORI NELLA TRADUZIONE DI PROBLEMI VERBALI:</div>
+                        <ul>
+                            <li><strong>"Il quadrato della somma" ≠ "la somma dei quadrati":</strong><br>
+                            $(a+b)^2 \neq a^2 + b^2$</li>
+                            <li><strong>"Il prodotto della somma per la differenza":</strong><br>
+                            Si applica: $(a+b)(a-b) = a^2 - b^2$</li>
+                            <li><strong>"Si divide X per Y":</strong> significa $\frac{X}{Y}$, non $\frac{Y}{X}$!</li>
+                            <li><strong>Leggere attentamente:</strong> "Doppio del quadrato" è $2x^2$, non $(2x)^2 = 4x^2$</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning">
+                        <div class="warning-title">⚠️ STRATEGIA PER PROBLEMI VERBALI:</div>
+                        <ol>
+                            <li>Leggi il problema più volte</li>
+                            <li>Sottolinea le parole chiave (quadrato, somma, prodotto, differenza...)</li>
+                            <li>Traduci un pezzo alla volta, dall'interno verso l'esterno</li>
+                            <li>Identifica cosa viene richiesto (>, <, =, ≥, ≤)</li>
+                            <li>Scrivi la disequazione/equazione completa</li>
+                            <li>Risolvi con i metodi standard</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin-top: 30px; border-left: 5px solid #2196f3;">
+                <h3 style="color: #1565c0; margin-bottom: 15px;">📊 Punteggio Totale PROVA B: /100</h3>
+                <ul style="margin-left: 20px; line-height: 2;">
+                    <li>Esercizio 1: /20 punti</li>
+                    <li>Esercizio 2: /15 punti</li>
+                    <li>Esercizio 3: /20 punti</li>
+                    <li>Esercizio 4: /20 punti</li>
+                    <li>Esercizio 5: /25 punti</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- SEZIONE CONSIGLI GENERALI -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; margin-top: 40px; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <h2 style="color: white; text-align: center; margin-bottom: 25px;">🎯 CONSIGLI GENERALI PER LE DISEQUAZIONI</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">⚠️ REGOLA D'ORO #1</h3>
+                    <p>Quando <strong>moltiplichi o dividi per un numero NEGATIVO</strong>, devi <strong>INVERTIRE</strong> il verso della disequazione!</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Es: $-2x > 6 \Rightarrow x < -3$ (non $x > -3$!)</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">📝 REGOLA D'ORO #2</h3>
+                    <p>Nelle <strong>disequazioni fratte</strong>, scrivi SEMPRE le <strong>Condizioni di Esistenza</strong> (C.E.) prima di iniziare!</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">I valori che annullano il denominatore vanno SEMPRE esclusi!</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">🎨 REGOLA D'ORO #3</h3>
+                    <p>Usa sempre lo <strong>studio del segno</strong> con la tabella per le disequazioni fratte e di grado superiore!</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Visualizzare i segni ti aiuta a non sbagliare!</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">✅ REGOLA D'ORO #4</h3>
+                    <p>Nei <strong>sistemi di disequazioni</strong>, fai l'<strong>INTERSEZIONE</strong> delle soluzioni (trova i valori che soddisfano TUTTE le disequazioni).</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">🔍 REGOLA D'ORO #5</h3>
+                    <p>Fai sempre la <strong>VERIFICA</strong> sostituendo un valore della soluzione nella disequazione originale!</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Ti accorgerai subito se hai fatto errori!</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">📐 REGOLA D'ORO #6</h3>
+                    <p>Nelle <strong>disequazioni parametriche</strong>, discuti SEMPRE i casi in cui il coefficiente di $x$ è positivo, negativo o nullo!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+            <h3 style="color: #ffd700; margin-bottom: 15px;">💪 Buono Studio!</h3>
+            <p style="font-size: 1.1em;">Ricorda: la matematica si impara sbagliando e correggendo gli errori!</p>
+            <p style="margin-top: 10px; font-style: italic;">"Il successo è la somma di piccoli sforzi ripetuti giorno dopo giorno."</p>
+        </div>
+    </div>
+    
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabContent, tabButtons;
+            
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            
+            tabButtons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        function toggleSolution(solutionId) {
+            var solution = document.getElementById(solutionId);
+            if (solution.classList.contains("show")) {
+                solution.classList.remove("show");
+            } else {
+                solution.classList.add("show");
+            }
+        }
+    </script>
+</body>
+</html>
